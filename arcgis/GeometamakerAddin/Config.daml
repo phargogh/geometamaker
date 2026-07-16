@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArcGIS defaultAssembly="GeometamakerAddin.dll" defaultNamespace="GeometamakerAddin"
+        xmlns="http://schemas.esri.com/DADF/Registry"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///C:/Program%20Files/ArcGIS/Pro/bin/ArcGIS.Desktop.Framework.xsd">
+
+  <AddInInfo id="{b2456578-d3d3-4cf1-9fa2-ea412cad92a2}" version="1.0" desktopVersion="3.7.0">
+    <Name>geometamaker for ArcGIS Pro</Name>
+    <Description>
+      Automatically writes a geometamaker YAML metadata sidecar file (with
+      a lineage statement describing the tool and inputs used) for every
+      file-based geoprocessing tool output, when enabled for a project.
+    </Description>
+    <Author>geometamaker contributors</Author>
+    <Company>natcap/geometamaker</Company>
+    <Date>7/15/2026</Date>
+    <Subject>Geoprocessing</Subject>
+  </AddInInfo>
+
+  <modules>
+    <insertModule id="GeometamakerAddin_Module"
+                  className="Module1"
+                  autoLoad="true"
+                  caption="geometamaker">
+      <groups>
+        <group id="GeometamakerAddin_Group" caption="geometamaker" appearsOnAddInTab="true">
+          <button refID="GeometamakerAddin_EnableForProjectButton" size="large" />
+        </group>
+      </groups>
+      <controls>
+        <button id="GeometamakerAddin_EnableForProjectButton"
+                caption="Enable for Project"
+                className="EnableForProjectButton"
+                loadOnClick="true">
+          <tooltip heading="Enable geometamaker for this project">
+            When enabled, every geoprocessing tool run in this project will
+            get a geometamaker YAML metadata file for each file-based
+            output. This setting is saved with the project (save the
+            project after toggling to persist it).
+            <disabledText></disabledText>
+          </tooltip>
+        </button>
+      </controls>
+    </insertModule>
+  </modules>
+
+</ArcGIS>

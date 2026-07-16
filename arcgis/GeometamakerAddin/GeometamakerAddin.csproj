@@ -1,0 +1,68 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Targets Pro 3.7+ (net10.0-windows). For Pro 3.3-3.6 change
+    TargetFramework to net8.0-windows and bump desktopVersion down in
+    Config.daml accordingly; for Pro 3.0-3.2 use net6.0-windows. See
+    ../README.md for details.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <RootNamespace>GeometamakerAddin</RootNamespace>
+    <AssemblyName>GeometamakerAddin</AssemblyName>
+  </PropertyGroup>
+
+  <!--
+    ArcGIS Pro Add-Ins reference the Pro SDK assemblies directly out of the
+    local Pro install (this is Esri's own default for SDK-generated
+    projects). Adjust ProInstallDir below if ArcGIS Pro is installed
+    somewhere other than the default location.
+  -->
+  <PropertyGroup>
+    <ProInstallDir Condition="'$(ProInstallDir)' == ''">C:\Program Files\ArcGIS\Pro\</ProInstallDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="ArcGIS.Core">
+      <HintPath>$(ProInstallDir)bin\ArcGIS.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Framework">
+      <HintPath>$(ProInstallDir)bin\ArcGIS.Desktop.Framework.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Core">
+      <HintPath>$(ProInstallDir)bin\Extensions\Core\ArcGIS.Desktop.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ArcGIS.Desktop.Geoprocessing">
+      <HintPath>$(ProInstallDir)bin\Extensions\Geoprocessing\ArcGIS.Desktop.Geoprocessing.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Config.daml">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Scripts\create_metadata.py">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!--
+    Provided by the ArcGIS Pro SDK for .NET (installed as a Visual Studio
+    extension). Handles .esriaddinx packaging, signing, and registration to
+    %APPDATA%\Esri\ArcGISPro\AssemblyCache. Requires ArcGIS Pro to be
+    installed on the build machine.
+  -->
+  <Import Project="$(ProInstallDir)bin\Esri.ProApp.SDK.Desktop.targets"
+          Condition="Exists('$(ProInstallDir)bin\Esri.ProApp.SDK.Desktop.targets')" />
+
+</Project>
